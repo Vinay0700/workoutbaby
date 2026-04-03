@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Aura Fit</title>
+    <title>Aura Fit - Vinay's Plan</title>
     <style>
         /* Apple Design Language System */
         :root {
-            --bg-color: #F2F2F7; /* iOS System Gray 6 */
+            --bg-color: #F2F2F7; 
             --card-bg: #FFFFFF;
             --text-main: #000000;
             --text-sub: #8E8E93;
@@ -29,11 +29,12 @@
             padding: 40px 16px 100px 16px;
         }
 
-        h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+        h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
+        .subtitle { font-size: 16px; color: var(--text-sub); margin-bottom: 24px; font-weight: 500;}
         h2 { font-size: 22px; font-weight: 600; margin-top: 0; }
         
-        .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
-        .streak-badge { background: var(--orange); color: white; padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 4px; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .streak-badge { background: var(--orange); color: white; padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 4px; margin-top: 6px;}
 
         .card {
             background: var(--card-bg);
@@ -41,7 +42,6 @@
             padding: 24px;
             margin-bottom: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-            transition: transform 0.2s ease;
         }
 
         /* Buttons */
@@ -65,48 +65,47 @@
         /* Workout Items & Animations */
         .exercise { border-bottom: 1px solid #E5E5EA; padding: 16px 0; }
         .exercise:last-child { border-bottom: none; }
-        .exercise-title { font-weight: 600; font-size: 18px; margin-bottom: 4px; display: flex; justify-content: space-between;}
-        .exercise-tips { font-size: 15px; color: var(--text-sub); line-height: 1.4; display: none; margin-top: 12px; }
+        .exercise-title { font-weight: 600; font-size: 17px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center;}
+        .exercise-title span { font-size: 15px; color: var(--text-sub); font-weight: 500; }
+        .exercise-tips { font-size: 15px; color: var(--text-sub); line-height: 1.4; display: none; margin-top: 12px; background: var(--bg-color); padding: 12px; border-radius: 12px;}
         
         .toggle-tips { color: var(--blue); font-size: 14px; cursor: pointer; font-weight: 500; }
 
-        /* CSS Animation simulating workout movement */
+        /* CSS Animations for Form */
         .demo-animation {
             width: 40px; height: 40px;
             background: var(--blue);
             border-radius: 10px;
-            margin: 12px auto;
-            opacity: 0.2;
-            display: none;
+            margin: 0 auto 12px auto;
+            opacity: 0.3;
         }
         .show { display: block !important; }
 
         @keyframes squat { 0% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(15px) scaleY(0.7); } 100% { transform: translateY(0) scaleY(1); } }
-        .anim-squat { animation: squat 3s infinite ease-in-out; opacity: 1; }
+        @keyframes pushup { 0% { transform: translateY(0) scaleX(1.5); } 50% { transform: translateY(10px) scaleX(1.5); } 100% { transform: translateY(0) scaleX(1.5); } }
+        @keyframes cardio { 0% { transform: translateX(-10px); } 50% { transform: translateX(10px); } 100% { transform: translateX(-10px); } }
+        @keyframes core { 0% { transform: rotate(0deg); } 25% { transform: rotate(15deg); } 75% { transform: rotate(-15deg); } 100% { transform: rotate(0deg); } }
+
+        .anim-squat { animation: squat 2.5s infinite ease-in-out; }
+        .anim-pushup { animation: pushup 2s infinite ease-in-out; width: 30px; height: 20px;}
+        .anim-cardio { animation: cardio 1.5s infinite ease-in-out; border-radius: 20px;}
+        .anim-core { animation: core 2s infinite ease-in-out; }
 
         /* Weight Tracker */
         .weight-input-group { display: flex; gap: 12px; margin-top: 16px; }
         input[type="number"] {
-            flex: 1;
-            padding: 16px;
-            border-radius: 14px;
-            border: 1px solid #E5E5EA;
-            font-size: 17px;
-            font-family: inherit;
-            background: var(--bg-color);
+            flex: 1; padding: 16px; border-radius: 14px; border: 1px solid #E5E5EA;
+            font-size: 17px; font-family: inherit; background: var(--bg-color);
         }
         .weight-log { margin-top: 20px; font-size: 15px; color: var(--text-sub); }
-        .log-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E5E5EA; }
+        .log-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #E5E5EA; }
 
         /* Bottom Nav */
         .tab-bar {
             position: fixed; bottom: 0; left: 0; right: 0;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid rgba(0,0,0,0.1);
-            display: flex; justify-content: space-around;
-            padding: 16px 0 32px 0; /* Extra bottom padding for iPhone Home Indicator */
+            display: flex; justify-content: space-around; padding: 16px 0 32px 0;
         }
         .tab { color: var(--text-sub); font-weight: 600; font-size: 12px; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
         .tab.active { color: var(--blue); }
@@ -119,36 +118,20 @@
 <body>
 
     <div class="header">
-        <h1>Summary</h1>
-        <div class="streak-badge">🔥 <span id="streakCount">0</span> Day Streak</div>
+        <div>
+            <h1>Hi, Vinay</h1>
+            <div class="subtitle">3-Month Transformation</div>
+        </div>
+        <div class="streak-badge">🔥 <span id="streakCount">0</span> Days</div>
     </div>
 
     <div id="view-workout" class="view active">
         <div class="card">
-            <h2>Today's Plan</h2>
-            <p style="color: var(--text-sub); margin-top: -4px;">Full Body Mobility & Strength</p>
+            <h2 id="dayTitle">Today's Plan</h2>
+            <p id="dayDesc" style="color: var(--text-sub); margin-top: -4px;">Loading your workout...</p>
             
             <div id="workoutList">
-                <div class="exercise">
-                    <div class="exercise-title">
-                        Bodyweight Squats <span>3 x 15</span>
-                    </div>
-                    <span class="toggle-tips" onclick="toggleTips('tips1')">Show Form & Tips</span>
-                    <div id="tips1" class="exercise-tips">
-                        <div class="demo-animation anim-squat"></div>
-                        <strong>Remember:</strong> Keep your chest up. Drive through your heels. Don't let your knees cave inward. Breathe in on the way down, out on the way up.
-                    </div>
                 </div>
-                <div class="exercise">
-                    <div class="exercise-title">
-                        Push-Ups <span>3 x 10</span>
-                    </div>
-                    <span class="toggle-tips" onclick="toggleTips('tips2')">Show Form & Tips</span>
-                    <div id="tips2" class="exercise-tips">
-                        <strong>Remember:</strong> Keep your core tight, body in a straight line. Lower until your chest is an inch from the floor. Elbows tucked at a 45-degree angle.
-                    </div>
-                </div>
-            </div>
             
             <button class="btn btn-done" onclick="completeWorkout()">Mark as Complete</button>
             <button class="btn btn-skip" onclick="skipDay()">Rest / Skip Today</button>
@@ -157,11 +140,11 @@
 
     <div id="view-weight" class="view">
         <div class="card">
-            <h2>Track Weight</h2>
-            <p style="color: var(--text-sub); margin-top: -4px;">Log your body weight to track progress.</p>
+            <h2>Track Progress</h2>
+            <p style="color: var(--text-sub); margin-top: -4px;">Starting Weight: 93 kg. Goal: 81-85 kg.</p>
             
             <div class="weight-input-group">
-                <input type="number" id="weightInput" step="0.1" placeholder="Weight (e.g. 70.5)">
+                <input type="number" id="weightInput" step="0.1" placeholder="Current weight...">
                 <button class="btn" style="margin-top: 0; width: auto; padding: 0 24px;" onclick="logWeight()">Save</button>
             </div>
 
@@ -181,48 +164,132 @@
 
     <script>
         // State Management
-        let streak = parseInt(localStorage.getItem('appleStreak')) || 0;
-        let lastDate = localStorage.getItem('appleLastDate') || null;
-        let weights = JSON.parse(localStorage.getItem('appleWeights')) || [];
-
+        let streak = parseInt(localStorage.getItem('vinayStreak')) || 0;
+        let lastDate = localStorage.getItem('vinayLastDate') || null;
+        let weights = JSON.parse(localStorage.getItem('vinayWeights')) || [];
         const todayDate = new Date().toDateString();
 
-        // Initialize App
         document.getElementById('streakCount').innerText = streak;
         renderWeightHistory();
 
-        // Interaction: Switch Tabs
+        // 3-Month Workout Plan Data
+        const weeklyPlan = {
+            0: { // Sunday
+                title: "Complete Rest", desc: "Focus on sleep, hydration, and healthy eating.",
+                exercises: []
+            },
+            1: { // Monday
+                title: "Full Body Strength", desc: "Build muscle to boost your metabolism.",
+                exercises: [
+                    { name: "Bodyweight Squats", sets: "3 x 10-12", tips: "Chest up. Drive through heels. Don't let knees cave in.", anim: "anim-squat" },
+                    { name: "Push-Ups (or Knee Push-ups)", sets: "3 x Failure", tips: "Keep core tight. Body in a straight line.", anim: "anim-pushup" },
+                    { name: "Dumbbell / Inverted Rows", sets: "3 x 10-12", tips: "Squeeze your shoulder blades together at the top.", anim: "anim-pushup" },
+                    { name: "Plank Hold", sets: "3 x 30-45 sec", tips: "Breathe normally. Keep your hips level.", anim: "anim-core" }
+                ]
+            },
+            2: { // Tuesday
+                title: "Cardiovascular Health", desc: "Steady-state cardio to condition your heart.",
+                exercises: [
+                    { name: "Brisk Walk, Jog, or Cycle", sets: "30-40 Mins", tips: "Keep a pace where you are sweating but can still hold a brief conversation.", anim: "anim-cardio" }
+                ]
+            },
+            3: { // Wednesday
+                title: "Active Recovery", desc: "Keep moving, but keep it light.",
+                exercises: [
+                    { name: "Leisurely Walk or Yoga", sets: "20 Mins", tips: "Focus on stretching your legs, chest, and back. Hydrate well today.", anim: "anim-cardio" }
+                ]
+            },
+            4: { // Thursday
+                title: "Lower Body & Core", desc: "Burn calories through large muscle groups.",
+                exercises: [
+                    { name: "Lunges (Alternating)", sets: "3 x 10/leg", tips: "Keep your front knee behind your toes. Drop back knee straight down.", anim: "anim-squat" },
+                    { name: "Glute Bridges", sets: "3 x 15", tips: "Squeeze glutes at the top. Don't overarch lower back.", anim: "anim-core" },
+                    { name: "Mountain Climbers", sets: "3 x 30 sec", tips: "Keep your shoulders over your wrists. Drive knees to chest quickly.", anim: "anim-pushup" },
+                    { name: "Bicycle Crunches", sets: "3 x 20", tips: "Rotate from your core, don't just pull on your neck.", anim: "anim-core" }
+                ]
+            },
+            5: { // Friday
+                title: "HIIT Cardio", desc: "High intensity to improve insulin sensitivity.",
+                exercises: [
+                    { name: "Intervals (Burpees, Rope, or Sprints)", sets: "20 Mins", tips: "30 seconds ALL OUT effort, followed by 30 seconds of complete rest. Repeat 20 times.", anim: "anim-cardio" }
+                ]
+            },
+            6: { // Saturday
+                title: "Upper Body & Core", desc: "Strengthen arms, shoulders, and abs.",
+                exercises: [
+                    { name: "Overhead Press / Pike Pushups", sets: "3 x 10", tips: "Keep your core braced so you don't arch your back.", anim: "anim-pushup" },
+                    { name: "Bicep Curls", sets: "3 x 12", tips: "Control the weight on the way down. Don't swing.", anim: "anim-squat" },
+                    { name: "Chair Tricep Dips", sets: "3 x 12", tips: "Keep your back close to the chair. Lower until elbows are at 90 degrees.", anim: "anim-squat" },
+                    { name: "Leg Raises (Lying down)", sets: "3 x 15", tips: "Press your lower back into the floor. Don't let it arch.", anim: "anim-core" }
+                ]
+            }
+        };
+
+        // Render Today's Plan
+        function renderTodayWorkout() {
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const today = new Date().getDay();
+            const plan = weeklyPlan[today];
+            
+            document.getElementById('dayTitle').innerText = days[today] + ": " + plan.title;
+            document.getElementById('dayDesc').innerText = plan.desc;
+            
+            let html = ``;
+            
+            // Add Warmup if it's a workout day
+            if (plan.exercises.length > 0) {
+                html += `
+                <div class="exercise" style="background: #E5F3FF; padding: 16px; border-radius: 12px; margin-bottom: 16px; border: none;">
+                    <strong style="color: var(--blue);">🔥 Daily Warm-up (5-8 mins)</strong>
+                    <p style="font-size: 14px; margin: 6px 0 0 0; color: #000;">1 min Jumping Jacks<br>30s Arm Circles<br>15 Slow Bodyweight Squats<br>30s High Knees<br>5 Inchworms</p>
+                </div>`;
+            } else {
+                html += `<div style="text-align:center; padding: 40px 20px; color: var(--text-sub); font-size: 17px;">Enjoy your rest and recovery today! 🛡️</div>`;
+            }
+
+            plan.exercises.forEach((ex, i) => {
+                html += `
+                    <div class="exercise">
+                        <div class="exercise-title">${ex.name} <span>${ex.sets}</span></div>
+                        <span class="toggle-tips" onclick="toggleTips('tip-${i}')">Show Form & Tips</span>
+                        <div id="tip-${i}" class="exercise-tips">
+                            <div class="demo-animation ${ex.anim}"></div>
+                            <strong>Remember:</strong> ${ex.tips}
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('workoutList').innerHTML = html;
+        }
+
+        renderTodayWorkout();
+
+        // Interactions
         function switchTab(tabId, element) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            
             document.getElementById(`view-${tabId}`).classList.add('active');
             element.classList.add('active');
         }
 
-        // Interaction: Toggle Workout Tips
         function toggleTips(id) {
-            const el = document.getElementById(id);
-            el.classList.toggle('show');
+            document.getElementById(id).classList.toggle('show');
         }
 
-        // Logic: Complete Workout
         function completeWorkout() {
             if (lastDate !== todayDate) {
                 streak++;
                 updateStreak();
-                alert("Great job! Workout complete. Streak updated! 🔥");
+                alert("Great job Vinay! Workout complete. Streak updated! 🔥");
             } else {
                 alert("You've already logged activity for today!");
             }
         }
 
-        // Logic: Skip Day (Maintains streak but doesn't increase it)
         function skipDay() {
             if (lastDate !== todayDate) {
-                // We update the lastDate so they don't lose the streak tomorrow, but don't increment.
                 lastDate = todayDate;
-                localStorage.setItem('appleLastDate', lastDate);
+                localStorage.setItem('vinayLastDate', lastDate);
                 alert("Rest day logged. Your streak is protected! 🛡️");
             } else {
                 alert("You've already logged activity for today!");
@@ -231,20 +298,19 @@
 
         function updateStreak() {
             lastDate = todayDate;
-            localStorage.setItem('appleStreak', streak);
-            localStorage.setItem('appleLastDate', lastDate);
+            localStorage.setItem('vinayStreak', streak);
+            localStorage.setItem('vinayLastDate', lastDate);
             document.getElementById('streakCount').innerText = streak;
         }
 
-        // Logic: Weight Logging
         function logWeight() {
             const input = document.getElementById('weightInput');
             const val = parseFloat(input.value);
             if (!val) return;
 
             const entry = { date: new Date().toLocaleDateString(), weight: val };
-            weights.unshift(entry); // Add to beginning
-            localStorage.setItem('appleWeights', JSON.stringify(weights));
+            weights.unshift(entry);
+            localStorage.setItem('vinayWeights', JSON.stringify(weights));
             
             input.value = '';
             renderWeightHistory();
@@ -252,10 +318,14 @@
 
         function renderWeightHistory() {
             const container = document.getElementById('weightHistory');
+            if(weights.length === 0) {
+                container.innerHTML = "No weight data logged yet.";
+                return;
+            }
             container.innerHTML = weights.map(w => `
                 <div class="log-item">
                     <span>${w.date}</span>
-                    <span style="color: var(--text-main); font-weight: 500;">${w.weight}</span>
+                    <span style="color: var(--text-main); font-weight: 600;">${w.weight} kg</span>
                 </div>
             `).join('');
         }
